@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlight Expedition — Chart the Veridian Reach</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800" aria-label="Starlight Expedition: pilot the survey ship SS Lumen through the Veridian Reach"></canvas>
+
+  <header id="hud-top">
+    <div class="hud-block" id="hud-ship">
+      <span class="hud-label">SS LUMEN</span>
+      <span class="hud-sub">Survey Ship · Veridian Reach</span>
+    </div>
+    <div class="hud-block">
+      <span class="hud-label">FUEL</span>
+      <div class="bar"><div id="fuel-bar"></div></div>
+      <span class="hud-value" id="fuel-value">100</span>
+    </div>
+    <div class="hud-block">
+      <span class="hud-label">SURVEY</span>
+      <div class="bar"><div id="survey-bar"></div></div>
+      <span class="hud-value" id="survey-value">0%</span>
+    </div>
+    <div class="hud-block">
+      <span class="hud-label">CREDITS</span>
+      <span class="hud-value" id="credits-value">0</span>
+    </div>
+    <div class="hud-block">
+      <span class="hud-label">MISSION TIME</span>
+      <span class="hud-value" id="time-value">08:00</span>
+    </div>
+    <div class="hud-block">
+      <span class="hud-label">SPEED</span>
+      <span class="hud-value" id="speed-value">0</span>
+    </div>
+  </header>
+
+  <aside id="hud-log">
+    <h2>EXPEDITION LOG</h2>
+    <ol id="log-list"></ol>
+    <p id="hint">Click a planet to set a nav target · <b>E</b> scan when in range</p>
+  </aside>
+
+  <div id="hud-target">
+    <span class="hud-label">NAV TARGET</span>
+    <span id="target-value">— none —</span>
+  </div>
+
+  <div id="hud-scan" class="hidden">
+    <span class="hud-label">SCANNING</span>
+    <div class="bar"><div id="scan-bar"></div></div>
+    <span id="scan-value">…</span>
+  </div>
+
+  <div id="banner" class="hidden"><span id="banner-title"></span><span id="banner-sub"></span></div>
+
+  <div id="overlay" class="screen">
+    <div class="panel">
+      <p class="kicker">MAKE.FUN · DEEP SPACE SURVEY</p>
+      <h1>STARLIGHT<br>EXPEDITION</h1>
+      <p class="story">The Veridian Reach has never been charted. You are the survey ship
+      <b>SS Lumen</b>, alone out here with one tank of fuel and eight minutes of
+      mission time. Seven planets. Three anomalies the long-range scopes could
+      not explain. Scan them all — and make it home with the data.</p>
+      <dl class="controls">
+        <div><dt>W / ↑</dt><dd>thrust (burns fuel)</dd></div>
+        <div><dt>A D / ← →</dt><dd>turn the ship</dd></div>
+        <div><dt>S / ↓</dt><dd>brake</dd></div>
+        <div><dt>E</dt><dd>scan a planet or anomaly in range</dd></div>
+        <div><dt>Click</dt><dd>set a nav target</dd></div>
+        <div><dt>P / M / R</dt><dd>pause · mute · restart</dd></div>
+      </dl>
+      <p class="tip">Fuel is the real decision: thrust is fast, drifting is free.
+      Outer planets pay more — but the long burn home costs fuel too.</p>
+      <button id="launch-btn" type="button">▶ &nbsp;LAUNCH EXPEDITION</button>
+      <p class="foot">A complete game in one page · no network · sound: WebAudio synth</p>
+    </div>
+  </div>
+
+  <div id="end-screen" class="screen hidden">
+    <div class="panel">
+      <p class="kicker" id="end-kicker">EXPEDITION COMPLETE</p>
+      <h1 id="end-title">REACH CHARTED</h1>
+      <p class="story" id="end-story"></p>
+      <dl class="results">
+        <div><dt>Survey</dt><dd id="end-survey">0%</dd></div>
+        <div><dt>Discoveries</dt><dd id="end-found">0 / 10</dd></div>
+        <div><dt>Credits earned</dt><dd id="end-credits">0</dd></div>
+        <div><dt>Fuel left</dt><dd id="end-fuel">0</dd></div>
+        <div><dt>Time left</dt><dd id="end-time">00:00</dd></div>
+      </dl>
+      <button id="again-btn" type="button">↻ &nbsp;FLY AGAIN</button>
+    </div>
+  </div>
+
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

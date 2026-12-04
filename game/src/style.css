@@ -1,0 +1,225 @@
+/* Starlight Expedition — interface styling. The fiction is a survey ship's
+   bridge console: dark glass panels, amber accents, monospace readouts. */
+:root {
+  --panel: rgba(8, 14, 26, 0.82);
+  --panel-edge: rgba(120, 180, 255, 0.28);
+  --ink: #dfe9f5;
+  --dim: #8fa6c2;
+  --amber: #ffc857;
+  --cyan: #6fd3ff;
+  --green: #7be495;
+  --red: #ff6b6b;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #04060c;
+  color: var(--ink);
+  font-family: var(--mono);
+}
+
+#stage { position: fixed; inset: 0; }
+#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ---- top HUD ---- */
+#hud-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  gap: 10px;
+  padding: 10px 14px;
+  align-items: stretch;
+  pointer-events: none;
+}
+.hud-block {
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 8px;
+  padding: 7px 12px;
+  min-width: 108px;
+  backdrop-filter: blur(2px);
+}
+#hud-ship { min-width: 170px; }
+.hud-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--dim);
+}
+.hud-sub { font-size: 11px; color: var(--ink); }
+.hud-value { font-size: 19px; font-weight: 700; color: var(--ink); }
+.bar {
+  width: 110px; height: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  margin: 5px 0 2px;
+  overflow: hidden;
+}
+.bar > div { height: 100%; border-radius: 4px; transition: width 0.25s ease; }
+#fuel-bar { background: linear-gradient(90deg, #ff9f43, var(--amber)); width: 100%; }
+#fuel-bar.low { background: var(--red); }
+#survey-bar { background: linear-gradient(90deg, #2e86ff, var(--cyan)); width: 0%; }
+#scan-bar { background: var(--green); width: 0%; }
+
+/* ---- expedition log ---- */
+#hud-log {
+  position: absolute;
+  top: 74px; right: 14px;
+  width: 318px;
+  max-height: 430px;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 10px;
+  padding: 10px 12px 8px;
+  backdrop-filter: blur(2px);
+  pointer-events: none;
+}
+#hud-log h2 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--amber);
+}
+#log-list {
+  margin: 0; padding: 0;
+  list-style: none;
+  font-size: 12px;
+  line-height: 1.5;
+  max-height: 330px;
+  overflow: hidden;
+}
+#log-list li { margin: 0 0 7px; border-left: 2px solid var(--cyan); padding-left: 8px; }
+#log-list li b { color: var(--cyan); }
+#log-list li.anomaly { border-left-color: var(--amber); }
+#log-list li.anomaly b { color: var(--amber); }
+#log-list li .lt { color: var(--dim); font-size: 10px; display: block; }
+#hint { margin: 8px 0 2px; font-size: 11px; color: var(--dim); }
+#hint b { color: var(--ink); }
+
+/* ---- nav target + scan progress ---- */
+#hud-target {
+  position: absolute;
+  left: 14px; bottom: 14px;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  pointer-events: none;
+}
+#hud-target .hud-label { display: inline; margin-right: 8px; }
+#target-value { color: var(--cyan); }
+
+#hud-scan {
+  position: absolute;
+  left: 50%; bottom: 86px;
+  transform: translateX(-50%);
+  background: var(--panel);
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+#hud-scan .bar { width: 180px; }
+#scan-value { color: var(--green); }
+
+/* ---- discovery banner ---- */
+#banner {
+  position: absolute;
+  left: 50%; top: 132px;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+}
+#banner-title {
+  display: block;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--amber);
+}
+#banner-sub { display: block; margin-top: 4px; font-size: 15px; color: var(--ink); }
+
+/* ---- full screens (title / end) ---- */
+.screen {
+  position: absolute; inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(4, 8, 18, 0.25) 0%, rgba(4, 6, 12, 0.78) 100%);
+}
+.panel {
+  width: 640px;
+  max-width: calc(100vw - 48px);
+  background: rgba(7, 12, 24, 0.92);
+  border: 1px solid var(--panel-edge);
+  border-radius: 14px;
+  padding: 28px 34px 24px;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+}
+.kicker { margin: 0 0 6px; font-size: 11px; letter-spacing: 0.3em; color: var(--amber); }
+.panel h1 {
+  margin: 0 0 12px;
+  font-size: 44px;
+  line-height: 1.02;
+  letter-spacing: 0.06em;
+  color: #fff;
+}
+.story { margin: 0 0 16px; font-size: 14px; line-height: 1.65; color: var(--ink); }
+.story b { color: var(--cyan); }
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 22px;
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+}
+.controls div { display: flex; gap: 10px; font-size: 12px; }
+.controls dt { color: var(--amber); font-weight: 700; white-space: nowrap; }
+.controls dd { margin: 0; color: var(--dim); }
+.tip { margin: 0 0 18px; font-size: 12px; line-height: 1.5; color: var(--dim); }
+.panel button {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #08131f;
+  background: var(--amber);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.panel button:hover { background: #ffd97a; }
+.foot { margin: 12px 0 0; text-align: center; font-size: 11px; color: var(--dim); }
+.results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 22px;
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+}
+.results div { display: flex; justify-content: space-between; font-size: 13px; }
+.results dt { color: var(--dim); }
+.results dd { margin: 0; color: var(--ink); font-weight: 700; }
+
+.hidden { display: none !important; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
